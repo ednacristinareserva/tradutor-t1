@@ -15,10 +15,8 @@ A implementação permite trabalhar com números, identificadores, atribuição 
 ## 3. Tecnologias utilizadas
 
 - Linguagem: Python 3
-- Paradigma: Programação modular
 - Ambiente de desenvolvimento: Visual Studio Code
 - Controle de versão: Git e GitHub
-- Notação de saída: Pós-fixa
 
 ## 4. Estrutura do projeto
 
