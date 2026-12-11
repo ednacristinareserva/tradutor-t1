@@ -6,6 +6,7 @@ class Parser:
     def __init__(self, input_text):
         self.scanner = Scanner(input_text)
         self.current_token = self.scanner.next_token()
+        self.commands = []
 
     def next_token(self):
         self.current_token = self.scanner.next_token()
@@ -24,27 +25,37 @@ class Parser:
         while self.current_token.type != TokenType.EOF:
             self.statement()
 
+        return self.commands
+
     def statement(self):
         if self.current_token.type == TokenType.LET:
-            self.match(TokenType.LET)
-            variable = self.match(TokenType.IDENT)
-            self.match(TokenType.EQ)
-
-            self.expr()
-
-            self.match(TokenType.SEMICOLON)
-            print("pop " + variable.lexeme)
+            self.let_statement()
 
         elif self.current_token.type == TokenType.PRINT:
-            self.match(TokenType.PRINT)
-
-            self.expr()
-
-            self.match(TokenType.SEMICOLON)
-            print("print")
+            self.print_statement()
 
         else:
             raise SyntaxError("Instrução inválida")
+
+    def let_statement(self):
+        self.match(TokenType.LET)
+        variable = self.match(TokenType.IDENT)
+        self.match(TokenType.EQ)
+
+        self.expr()
+
+        self.commands.append("pop " + variable.lexeme)
+
+        self.match(TokenType.SEMICOLON)
+
+    def print_statement(self):
+        self.match(TokenType.PRINT)
+
+        self.expr()
+
+        self.commands.append("print")
+
+        self.match(TokenType.SEMICOLON)
 
     def expr(self):
         self.operand()
@@ -52,25 +63,27 @@ class Parser:
 
     def operand(self):
         if self.current_token.type == TokenType.NUMBER:
-            print("push " + self.current_token.lexeme)
+            self.commands.append("push " + self.current_token.lexeme)
             self.match(TokenType.NUMBER)
 
         elif self.current_token.type == TokenType.IDENT:
-            print("push " + self.current_token.lexeme)
+            self.commands.append("push " + self.current_token.lexeme)
             self.match(TokenType.IDENT)
 
         else:
-            raise SyntaxError("Era esperado um número ou identificador")
+            raise SyntaxError(
+                "Era esperado um número ou identificador"
+            )
 
     def oper(self):
         if self.current_token.type == TokenType.PLUS:
             self.match(TokenType.PLUS)
             self.operand()
-            print("add")
+            self.commands.append("add")
             self.oper()
 
         elif self.current_token.type == TokenType.MINUS:
             self.match(TokenType.MINUS)
             self.operand()
-            print("sub")
+            self.commands.append("sub")
             self.oper()
