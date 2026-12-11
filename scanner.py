@@ -45,7 +45,14 @@ class Scanner:
         lexeme = self.input[start:self.current]
         return Token(TokenType.NUMBER, lexeme)
 
+
+    def skip_whitespace(self):
+        while self.peek() in [' ', '\r', '\t', '\n']:
+            self.advance()
+    
+
     def next_token(self):
+        self.skip_whitespace()
         char = self.peek()
 
         if char.isdigit():
