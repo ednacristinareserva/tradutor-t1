@@ -170,7 +170,7 @@ As alterações foram registradas por meio de commits incrementais, documentando
 
 ## 9. Repositório
 
-[Tradutor de Aquecimento — GitHub](https://github.com/ednacristinareserva/tradutor-t1)
+[Tradutor t1 — GitHub](https://github.com/ednacristinareserva/tradutor-t1)
 
 ## 10. Referências
 
