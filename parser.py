@@ -58,8 +58,36 @@ class Parser:
         self.match(TokenType.SEMICOLON)
 
     def expr(self):
+        self.term()
+
+        while self.current_token.type in (
+            TokenType.PLUS,
+            TokenType.MINUS
+        ):
+            operator = self.current_token.type
+            self.match(operator)
+            self.term()
+
+            if operator == TokenType.PLUS:
+                self.commands.append("add")
+            else:
+                self.commands.append("sub")
+
+    def term(self):
         self.operand()
-        self.oper()
+
+        while self.current_token.type in (
+            TokenType.MULTIPLY,
+            TokenType.DIVIDE
+        ):
+            operator = self.current_token.type
+            self.match(operator)
+            self.operand()
+
+            if operator == TokenType.MULTIPLY:
+                self.commands.append("mul")
+            else:
+                self.commands.append("div")
 
     def operand(self):
         if self.current_token.type == TokenType.NUMBER:
@@ -74,16 +102,3 @@ class Parser:
             raise SyntaxError(
                 "Era esperado um número ou identificador"
             )
-
-    def oper(self):
-        if self.current_token.type == TokenType.PLUS:
-            self.match(TokenType.PLUS)
-            self.operand()
-            self.commands.append("add")
-            self.oper()
-
-        elif self.current_token.type == TokenType.MINUS:
-            self.match(TokenType.MINUS)
-            self.operand()
-            self.commands.append("sub")
-            self.oper()

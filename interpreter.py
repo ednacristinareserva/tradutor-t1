@@ -37,6 +37,20 @@ class Interpreter:
                 a = self.stack.pop()
                 self.stack.append(a - b)
 
+
+            elif operation == "mul":
+                b = self.stack.pop()
+                a = self.stack.pop()
+                self.stack.append(a * b)
+
+            elif operation == "div":
+                b = self.stack.pop()
+                a = self.stack.pop()
+                if b == 0:
+                
+                    raise RuntimeError("Divisão por zero")
+                self.stack.append(a / b)
+
             elif operation == "print":
                 if not self.stack:
                     raise RuntimeError("Pilha vazia")

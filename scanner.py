@@ -12,7 +12,8 @@ class TokenType(Enum):
     SEMICOLON = auto()
     EOF = auto()
     PRINT = auto()
-
+    MULTIPLY = auto()
+    DIVIDE = auto()
 
 class Token:
     def __init__(self, token_type, lexeme):
@@ -93,6 +94,14 @@ class Scanner:
         if char == '-':
             self.advance()
             return Token(TokenType.MINUS, '-')
+
+        if char == '*':
+            self.advance()
+            return Token(TokenType.MULTIPLY, '*')
+
+        if char == '/':
+            self.advance()
+            return Token(TokenType.DIVIDE, '/')
 
         if char == '=':
             self.advance()
