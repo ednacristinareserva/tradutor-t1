@@ -12,17 +12,30 @@ class Parser:
 
     def match(self, expected_type):
         if self.current_token.type == expected_type:
+            token = self.current_token
             self.next_token()
+            return token
         else:
             raise SyntaxError(
                 f"Erro de sintaxe: esperado {expected_type.name}"
             )
 
     def parse(self):
+        while self.current_token.type != TokenType.EOF:
+            self.statement()
+
+    def statement(self):
+        self.match(TokenType.LET)
+
+        variable = self.match(TokenType.IDENT)
+
+        self.match(TokenType.EQ)
+
         self.expr()
 
-        if self.current_token.type != TokenType.EOF:
-            raise SyntaxError("Expressão inválida")
+        self.match(TokenType.SEMICOLON)
+
+        print("pop " + variable.lexeme)
 
     def expr(self):
         self.number()

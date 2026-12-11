@@ -4,8 +4,12 @@ from enum import Enum, auto
 
 class TokenType(Enum):
     NUMBER = auto()
+    IDENT = auto()
+    LET = auto()
     PLUS = auto()
     MINUS = auto()
+    EQ = auto()
+    SEMICOLON = auto()
     EOF = auto()
 
 
@@ -19,6 +23,10 @@ class Token:
 
 
 class Scanner:
+    keywords = {
+        "let": TokenType.LET
+    }
+
     def __init__(self, input_text):
         self.input = input_text
         self.current = 0
@@ -36,6 +44,16 @@ class Scanner:
 
         return char
 
+    def skip_whitespace(self):
+        while self.peek() in [' ', '\r', '\t', '\n']:
+            self.advance()
+
+    def is_alpha(self, char):
+        return char.isalpha() or char == '_'
+
+    def is_alphanumeric(self, char):
+        return self.is_alpha(char) or char.isdigit()
+
     def number(self):
         start = self.current
 
@@ -45,11 +63,16 @@ class Scanner:
         lexeme = self.input[start:self.current]
         return Token(TokenType.NUMBER, lexeme)
 
+    def identifier(self):
+        start = self.current
 
-    def skip_whitespace(self):
-        while self.peek() in [' ', '\r', '\t', '\n']:
+        while self.is_alphanumeric(self.peek()):
             self.advance()
-    
+
+        lexeme = self.input[start:self.current]
+        token_type = self.keywords.get(lexeme, TokenType.IDENT)
+
+        return Token(token_type, lexeme)
 
     def next_token(self):
         self.skip_whitespace()
@@ -57,6 +80,9 @@ class Scanner:
 
         if char.isdigit():
             return self.number()
+
+        if self.is_alpha(char):
+            return self.identifier()
 
         if char == '+':
             self.advance()
@@ -66,7 +92,17 @@ class Scanner:
             self.advance()
             return Token(TokenType.MINUS, '-')
 
+        if char == '=':
+            self.advance()
+            return Token(TokenType.EQ, '=')
+
+        if char == ';':
+            self.advance()
+            return Token(TokenType.SEMICOLON, ';')
+
         if char == '\0':
             return Token(TokenType.EOF, 'EOF')
 
-        raise SyntaxError(f"Erro léxico: caractere inesperado '{char}'")
+        raise SyntaxError(
+            f"Erro léxico: caractere inesperado '{char}'"
+        )

@@ -1,6 +1,6 @@
 from parser import Parser
 
-expressao = "289 - 85 + 0 + 69"
+expressao = "let a = 42 + 5;"
 
 parser = Parser(expressao)
 parser.parse()
