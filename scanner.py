@@ -11,6 +11,7 @@ class TokenType(Enum):
     EQ = auto()
     SEMICOLON = auto()
     EOF = auto()
+    PRINT = auto()
 
 
 class Token:
@@ -24,7 +25,8 @@ class Token:
 
 class Scanner:
     keywords = {
-        "let": TokenType.LET
+        "let": TokenType.LET,
+        "print": TokenType.PRINT
     }
 
     def __init__(self, input_text):

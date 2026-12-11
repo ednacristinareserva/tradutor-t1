@@ -25,38 +25,52 @@ class Parser:
             self.statement()
 
     def statement(self):
-        self.match(TokenType.LET)
+        if self.current_token.type == TokenType.LET:
+            self.match(TokenType.LET)
+            variable = self.match(TokenType.IDENT)
+            self.match(TokenType.EQ)
 
-        variable = self.match(TokenType.IDENT)
+            self.expr()
 
-        self.match(TokenType.EQ)
+            self.match(TokenType.SEMICOLON)
+            print("pop " + variable.lexeme)
 
-        self.expr()
+        elif self.current_token.type == TokenType.PRINT:
+            self.match(TokenType.PRINT)
 
-        self.match(TokenType.SEMICOLON)
+            self.expr()
 
-        print("pop " + variable.lexeme)
+            self.match(TokenType.SEMICOLON)
+            print("print")
+
+        else:
+            raise SyntaxError("Instrução inválida")
 
     def expr(self):
-        self.number()
+        self.operand()
         self.oper()
 
-    def number(self):
+    def operand(self):
         if self.current_token.type == TokenType.NUMBER:
             print("push " + self.current_token.lexeme)
             self.match(TokenType.NUMBER)
+
+        elif self.current_token.type == TokenType.IDENT:
+            print("push " + self.current_token.lexeme)
+            self.match(TokenType.IDENT)
+
         else:
-            raise SyntaxError("Era esperado um número")
+            raise SyntaxError("Era esperado um número ou identificador")
 
     def oper(self):
         if self.current_token.type == TokenType.PLUS:
             self.match(TokenType.PLUS)
-            self.number()
+            self.operand()
             print("add")
             self.oper()
 
         elif self.current_token.type == TokenType.MINUS:
             self.match(TokenType.MINUS)
-            self.number()
+            self.operand()
             print("sub")
             self.oper()
