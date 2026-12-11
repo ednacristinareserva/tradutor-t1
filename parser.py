@@ -1,24 +1,25 @@
 
+from scanner import Scanner
+
+
 class Parser:
     def __init__(self, input_text):
-        self.input = input_text
-        self.current = 0
+        self.scanner = Scanner(input_text)
+        self.current_token = self.scanner.next_token()
 
-    def peek(self):
-        if self.current < len(self.input):
-            return self.input[self.current]
-        return '\0'
+    def next_token(self):
+        self.current_token = self.scanner.next_token()
 
-    def match(self, char):
-        if char == self.peek():
-            self.current += 1
+    def match(self, expected):
+        if self.current_token == expected:
+            self.next_token()
         else:
             raise SyntaxError("Erro de sintaxe")
 
     def parse(self):
         self.expr()
 
-        if self.peek() != '\0':
+        if self.current_token != '\0':
             raise SyntaxError("Expressão inválida")
 
     def expr(self):
@@ -26,22 +27,20 @@ class Parser:
         self.oper()
 
     def digit(self):
-        char = self.peek()
-
-        if char.isdigit():
-            print("push " + char)
-            self.match(char)
+        if self.current_token.isdigit():
+            print("push " + self.current_token)
+            self.match(self.current_token)
         else:
             raise SyntaxError("Era esperado um número")
 
     def oper(self):
-        if self.peek() == '+':
+        if self.current_token == '+':
             self.match('+')
             self.digit()
             print("add")
             self.oper()
 
-        elif self.peek() == '-':
+        elif self.current_token == '-':
             self.match('-')
             self.digit()
             print("sub")
