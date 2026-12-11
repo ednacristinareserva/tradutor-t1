@@ -1,4 +1,23 @@
 
+from enum import Enum, auto
+
+
+class TokenType(Enum):
+    NUMBER = auto()
+    PLUS = auto()
+    MINUS = auto()
+    EOF = auto()
+
+
+class Token:
+    def __init__(self, token_type, lexeme):
+        self.type = token_type
+        self.lexeme = lexeme
+
+    def __repr__(self):
+        return f"<{self.type.name}>{self.lexeme}</{self.type.name}>"
+
+
 class Scanner:
     def __init__(self, input_text):
         self.input = input_text
@@ -17,15 +36,30 @@ class Scanner:
 
         return char
 
+    def number(self):
+        start = self.current
+
+        while self.peek().isdigit():
+            self.advance()
+
+        lexeme = self.input[start:self.current]
+        return Token(TokenType.NUMBER, lexeme)
+
     def next_token(self):
         char = self.peek()
 
         if char.isdigit():
-            self.advance()
-            return char
+            return self.number()
 
-        if char in ['+', '-']:
+        if char == '+':
             self.advance()
-            return char
+            return Token(TokenType.PLUS, '+')
 
-        return '\0'
+        if char == '-':
+            self.advance()
+            return Token(TokenType.MINUS, '-')
+
+        if char == '\0':
+            return Token(TokenType.EOF, 'EOF')
+
+        raise SyntaxError(f"Erro léxico: caractere inesperado '{char}'")

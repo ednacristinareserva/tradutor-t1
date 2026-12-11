@@ -1,7 +1,6 @@
-
 from parser import Parser
 
-expressao = "8+5-7+9"
+expressao = "289-85+0+69"
 
 parser = Parser(expressao)
 parser.parse()
