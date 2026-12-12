@@ -1,8 +1,8 @@
-# Tradutor de Aquecimento
+# Tradutor
 
 ## 1. Sobre o projeto
 
-O Tradutor de Aquecimento é um tradutor desenvolvido em Python que converte expressões aritméticas para notação pós-fixa, gerando comandos intermediários que podem ser executados por um interpretador baseado em pilha.
+O Tradutor de aqquecimento é um tradutor desenvolvido em Python que converte expressões aritméticas para notação pós-fixa, gerando comandos intermediários que podem ser executados por um interpretador baseado em pilha.
 
 O projeto foi desenvolvido para a disciplina de Compiladores e contempla as etapas de análise léxica, análise sintática e interpretação.
 
@@ -62,6 +62,8 @@ Descrição dos arquivos:
 - Armazenamento e recuperação de variáveis.
 - Execução das operações de soma (`add`), subtração (`sub`), multiplicação (`mul`) e divisão (`div`).
 - Impressão dos resultados com o comando `print`.
+- Verificação da quantidade de valores disponíveis na pilha antes das operações matemáticas.
+- Tratamento de divisão por zero.
 
 ## 6. Como executar
 
@@ -149,6 +151,16 @@ print
 
 Resultado esperado: `8.0`.
 
+### Teste de subtração
+
+Entrada:
+
+```text
+print 100 - 25;
+```
+
+Resultado esperado: `75`.
+
 ### Teste de atribuição e impressão de variáveis
 
 Entrada:
@@ -160,13 +172,26 @@ print a + 6;
 
 Resultado esperado: `53`.
 
-Os testes realizados confirmaram o funcionamento dessas operações e a manutenção das funcionalidades de atribuição e impressão.
+### Teste de proteção da pilha
+
+Foi testada uma operação matemática com quantidade insuficiente de valores na pilha.
+
+Comandos executados:
+
+```text
+push 10
+add
+```
+
+Resultado esperado: geração da exceção `RuntimeError`, com a mensagem `Pilha sem valores suficientes`.
+
+Os testes realizados confirmaram o funcionamento das quatro operações aritméticas, a precedência dos operadores, a atribuição e impressão de variáveis e a verificação de valores disponíveis na pilha.
 
 ## 8. Controle de versão
 
 O projeto utiliza Git e GitHub para controle de versão.
 
-As alterações foram registradas por meio de commits incrementais, documentando a evolução da implementação, desde a estrutura inicial até a inclusão das operações aritméticas.
+As alterações foram registradas por meio de commits incrementais, documentando a evolução da implementação, desde a estrutura inicial até a inclusão das operações aritméticas e melhorias no interpretador.
 
 ## 9. Repositório
 
