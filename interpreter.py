@@ -4,6 +4,14 @@ class Interpreter:
         self.stack = []
         self.variables = {}
 
+    def pop_two_values(self):
+        if len(self.stack) < 2:
+            raise RuntimeError("Pilha sem valores suficientes")
+
+        b = self.stack.pop()
+        a = self.stack.pop()
+        return a, b
+
     def execute(self, commands):
         for command in commands:
             parts = command.split()
@@ -28,27 +36,23 @@ class Interpreter:
                 self.variables[variable] = self.stack.pop()
 
             elif operation == "add":
-                b = self.stack.pop()
-                a = self.stack.pop()
+                a, b = self.pop_two_values()
                 self.stack.append(a + b)
 
             elif operation == "sub":
-                b = self.stack.pop()
-                a = self.stack.pop()
+                a, b = self.pop_two_values()
                 self.stack.append(a - b)
 
-
             elif operation == "mul":
-                b = self.stack.pop()
-                a = self.stack.pop()
+                a, b = self.pop_two_values()
                 self.stack.append(a * b)
 
             elif operation == "div":
-                b = self.stack.pop()
-                a = self.stack.pop()
+                a, b = self.pop_two_values()
+
                 if b == 0:
-                
-                    raise RuntimeError("Divisão por zero")
+                    raise ZeroDivisionError("Divisão por zero")
+
                 self.stack.append(a / b)
 
             elif operation == "print":
